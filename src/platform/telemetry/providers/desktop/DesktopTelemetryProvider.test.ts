@@ -36,6 +36,7 @@ describe('DesktopTelemetryProvider', () => {
   beforeEach(() => {
     state.capture.mockClear()
     window.__comfyDesktop2 = {
+      isRemote: () => false,
       Telemetry: {
         capture: state.capture
       }

@@ -19,7 +19,7 @@ describe('initDesktopTelemetry', () => {
 
   it('registers the Desktop sink when the bridge advertises Telemetry', () => {
     const capture = vi.fn()
-    window.__comfyDesktop2 = { Telemetry: { capture } }
+    window.__comfyDesktop2 = { isRemote: () => false, Telemetry: { capture } }
 
     initDesktopTelemetry()
     useTelemetry()?.trackSignupOpened()
@@ -40,7 +40,10 @@ describe('initDesktopTelemetry', () => {
       await import('@/platform/telemetry/initDesktopTelemetry')
     const cloudRegistry = new TelemetryRegistry()
     telemetry.setTelemetryRegistry(cloudRegistry)
-    window.__comfyDesktop2 = { Telemetry: { capture: vi.fn() } }
+    window.__comfyDesktop2 = {
+      isRemote: () => false,
+      Telemetry: { capture: vi.fn() }
+    }
 
     initCloudBuild()
 
