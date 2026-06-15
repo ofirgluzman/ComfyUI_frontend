@@ -67,7 +67,8 @@ describe('DesktopTelemetryProvider', () => {
         toolkit_node_names: [],
         trigger_source: 'button',
         view_mode: 'graph',
-        is_app_mode: false
+        is_app_mode: false,
+        dock_state: 'docked'
       }
     )
   })

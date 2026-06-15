@@ -1,9 +1,14 @@
+import type {
+  ComfyDesktop2TelemetryProperties,
+  ComfyDesktop2TelemetryValue
+} from '@comfyorg/comfyui-desktop-bridge-types'
 import { useAppMode } from '@/composables/useAppMode'
 import {
   checkForCompletedTopup as checkTopupUtil,
   clearTopupTracking as clearTopupUtil,
   startTopupTracking as startTopupUtil
 } from '@/platform/telemetry/topupTracker'
+import { getActionbarDockState } from '@/platform/telemetry/utils/getActionbarDockState'
 import { getExecutionContext } from '@/platform/telemetry/utils/getExecutionContext'
 import type { AuditLog } from '@/services/customerEventsService'
 
@@ -47,15 +52,9 @@ import type {
 import { TelemetryEvents } from '../../types'
 import { normalizeSurveyResponses } from '../../utils/surveyNormalization'
 
-type HostTelemetryPrimitive = string | number | boolean | null
-type HostTelemetryProperties = Record<
-  string,
-  HostTelemetryPrimitive | HostTelemetryPrimitive[]
->
-
 function isHostTelemetryPrimitive(
   value: unknown
-): value is HostTelemetryPrimitive {
+): value is ComfyDesktop2TelemetryValue {
   return (
     value === null ||
     typeof value === 'string' ||
@@ -66,10 +65,10 @@ function isHostTelemetryPrimitive(
 
 function toHostTelemetryProperties(
   properties?: object
-): HostTelemetryProperties | undefined {
+): ComfyDesktop2TelemetryProperties | undefined {
   if (!properties) return undefined
 
-  const out: HostTelemetryProperties = {}
+  const out: ComfyDesktop2TelemetryProperties = {}
   for (const [key, value] of Object.entries(properties)) {
     if (isHostTelemetryPrimitive(value)) {
       out[key] = value
@@ -163,7 +162,8 @@ export class DesktopTelemetryProvider implements TelemetryProvider {
       toolkit_node_names: executionContext.toolkit_node_names,
       trigger_source: options?.trigger_source,
       view_mode: mode.value,
-      is_app_mode: isAppMode.value
+      is_app_mode: isAppMode.value,
+      dock_state: getActionbarDockState()
     }
 
     this.capture(TelemetryEvents.RUN_BUTTON_CLICKED, properties)
