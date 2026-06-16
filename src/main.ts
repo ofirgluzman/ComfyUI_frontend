@@ -36,6 +36,7 @@ import { i18n } from './i18n'
  * window.__CONFIG__is available for all modules during initialization
  */
 const isCloud = __DISTRIBUTION__ === 'cloud'
+const isDesktop2 = __DISTRIBUTION__ === 'desktop2'
 
 if (isCloud) {
   const { refreshRemoteConfig } =
@@ -44,7 +45,9 @@ if (isCloud) {
 
   const { initTelemetry } = await import('@/platform/telemetry/initTelemetry')
   await initTelemetry()
-} else {
+}
+
+if (isDesktop2) {
   const { initDesktopTelemetry } =
     await import('@/platform/telemetry/initDesktopTelemetry')
   initDesktopTelemetry()
