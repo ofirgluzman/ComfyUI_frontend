@@ -1,5 +1,10 @@
 <template>
-  <div class="px-4 pb-2">
+  <!-- Server-side download flow when the server advertises support -->
+  <MissingModelCardServerSide
+    v-if="useServerSideFlow"
+    :missing-model-groups="missingModelGroups"
+  />
+  <div v-else class="px-4 pb-2">
     <div
       v-if="downloadableModels.length > 0"
       data-testid="missing-model-actions"
@@ -119,6 +124,8 @@ import { useI18n } from 'vue-i18n'
 import type { MissingModelGroup } from '@/platform/missingModel/types'
 import { isCloud } from '@/platform/distribution/types'
 import MissingModelRow from '@/platform/missingModel/components/MissingModelRow.vue'
+import MissingModelCardServerSide from '@/platform/missingModel/serverDownloads/MissingModelCardServerSide.vue'
+import { isServerSideDownloadsAvailable } from '@/platform/missingModel/serverDownloads/useServerSideDownloads'
 import Button from '@/components/ui/button/Button.vue'
 import DotSpinner from '@/components/common/DotSpinner.vue'
 import { downloadModel } from '@/platform/missingModel/missingModelDownload'
@@ -137,6 +144,10 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const missingModelStore = useMissingModelStore()
+
+const useServerSideFlow = computed(
+  () => !isCloud && isServerSideDownloadsAvailable()
+)
 
 const downloadableModels = computed(() => {
   if (isCloud) return []
