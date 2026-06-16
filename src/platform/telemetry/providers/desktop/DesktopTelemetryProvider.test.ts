@@ -116,12 +116,15 @@ describe('DesktopTelemetryProvider', () => {
       }
     })
 
-    expect(state.capture).toHaveBeenCalledExactlyOnceWith('begin_checkout', {
-      user_id: 'user-id',
-      tier: 'pro',
-      cycle: 'monthly',
-      checkout_type: 'new'
-    })
+    expect(state.capture).toHaveBeenCalledExactlyOnceWith(
+      TelemetryEvents.BEGIN_CHECKOUT,
+      {
+        user_id: 'user-id',
+        tier: 'pro',
+        cycle: 'monthly',
+        checkout_type: 'new'
+      }
+    )
   })
 
   it('does nothing when the Desktop bridge is absent', () => {

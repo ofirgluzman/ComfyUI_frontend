@@ -81,10 +81,7 @@ function toHostTelemetryProperties(
 }
 
 export class DesktopTelemetryProvider implements TelemetryProvider {
-  private capture(
-    event: TelemetryEventName | 'begin_checkout',
-    properties?: object
-  ): void {
+  private capture(event: TelemetryEventName, properties?: object): void {
     window.__comfyDesktop2?.Telemetry?.capture(
       event,
       toHostTelemetryProperties(properties)
@@ -116,7 +113,7 @@ export class DesktopTelemetryProvider implements TelemetryProvider {
   }
 
   trackBeginCheckout(metadata: BeginCheckoutMetadata): void {
-    this.capture('begin_checkout', metadata)
+    this.capture(TelemetryEvents.BEGIN_CHECKOUT, metadata)
   }
 
   trackMonthlySubscriptionSucceeded(
